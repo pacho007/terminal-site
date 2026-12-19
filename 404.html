@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DARKPOOL</title>
+<meta name="robots" content="noindex">
+<script>
+  // Served for paths with no file of their own, such as a coin's page at /coin/<mint address>.
+  // On usedarkpool.com the app lives at app.usedarkpool.com, so a coin page goes straight there;
+  // elsewhere it opens the Trade view on that coin. Anything else goes home.
+  (function () {
+    var m = location.pathname.match(/^\/coin\/([1-9A-HJ-NP-Za-km-z]{32,44})\/?$/);
+    if (m && /^(www\.)?usedarkpool\.com$/.test(location.hostname)) return location.replace('https://app.usedarkpool.com/coin/' + m[1] + location.search);
+    location.replace('/' + location.search + (m ? '#/app/trade/' + m[1] : ''));
+  })();
+</script>
+<style>body{background:#0b0b0c;color:#8a8a90;font:14px system-ui,sans-serif;display:grid;place-items:center;height:100vh;margin:0}a{color:#fff}</style>
+</head>
+<body><p>Opening DARKPOOL… <a href="/">continue</a></p></body>
+</html>
